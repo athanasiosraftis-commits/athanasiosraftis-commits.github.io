@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κουίζ παρέας</title>
+<meta name="description" content="Κουίζ γνώσεων για παρέες: δωμάτια με κωδικό, 10 κατηγορίες, τρεις δυσκολίες και κατάταξη στο τέλος.">
+<meta property="og:title" content="Κουίζ παρέας">
+<meta property="og:description" content="Μπες στο δωμάτιο, βάλε το όνομά σου και παίξε.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc421,#24102f);--ink:light-dark(#2a1038,#fff3d6);--tile:light-dark(#fffaf0,#432457);--line:light-dark(#2a103840,#fff3d640);--red:#e12d48;--good:#0b7a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--tile);font-weight:800;touch-action:manipulation}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2[tabindex]:focus{outline:0}
+.go{background:var(--ink);color:var(--bg);font-size:20px;min-height:56px;padding:10px 26px}
+.line{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.wrap{max-width:1080px;margin:auto;padding:20px 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="84 30 232 300">
+    <clipPath id="ob"><path d="M200 62C130 62 96 120 96 196c0 66 44 112 104 112s104-46 104-112C304 120 270 62 200 62Z"/></clipPath>
+    <path d="M112 128 102 38q44 10 72 36ZM288 128 298 38q-44 10-72 36Z" fill="#4a2160"/>
+    <path d="M288 128 298 38q-16 4-30 11l-6 60Z" fill="#35144a"/>
+    <g clip-path="url(#ob)">
+      <rect x="90" y="50" width="220" height="270" fill="#4a2160"/>
+      <path d="M262 40c34 90 30 200-40 280h100V40Z" fill="#35144a"/>
+      <ellipse cx="200" cy="252" rx="66" ry="70" fill="#f3c894"/>
+      <path d="M232 191A66 70 0 0 1 218 319Q250 260 232 191Z" fill="#dda66c"/>
+      <path d="M160 246q10 12 20 0 10 12 20 0 10 12 20 0 10 12 20 0M170 270q10 12 20 0 10 12 20 0 10 12 20 0" fill="none" stroke="#8a4b2c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 170c40 20 58 70 34 130H80Z" fill="#6b3585"/><path d="M310 170c-40 20-58 70-34 130h44Z" fill="#54286b"/>
+    </g>
+    <circle cx="156" cy="138" r="48" fill="#fff7e4"/><circle cx="244" cy="138" r="48" fill="#fff7e4"/>
+    <g style="opacity:var(--idle,1)"><g fill="#ffc421"><circle cx="160" cy="140" r="31"/><circle cx="240" cy="140" r="31"/></g><g fill="#1d0a28"><circle cx="162" cy="141" r="19"/><circle cx="238" cy="141" r="19"/></g><g fill="#fff"><circle cx="154" cy="132" r="7"/><circle cx="230" cy="132" r="7"/></g></g>
+    <path style="opacity:var(--ok,0)" d="M130 150q26-40 52 0M218 150q26-40 52 0" fill="none" stroke="#1d0a28" stroke-width="11" stroke-linecap="round"/>
+    <g style="opacity:var(--no,0)"><g fill="#1d0a28"><circle cx="158" cy="158" r="17"/><circle cx="242" cy="158" r="17"/></g><path d="M106 128a50 50 0 0 1 100 6l-98 14ZM294 128a50 50 0 0 0-100 6l98 14Z" fill="#6b3585"/></g>
+    <path d="M200 156 184 172q16 36 32 0Z" fill="#ff8a1f"/><path d="M200 156 216 172q-8 18-16 18Z" fill="#d9660b"/>
+    <path d="M200 214 164 196v36ZM200 214l36-18v36Z" fill="#e12d48"/><path d="m200 214 36-18v36Z" fill="#b01c35"/><circle cx="200" cy="214" r="9" fill="#ffc421"/>
+    <path d="M160 306q4-14 12 0 6-14 12 0 6-12 8 4h-36ZM212 306q4-14 12 0 6-14 12 0 6-12 8 4h-36Z" fill="#ff8a1f"/>
+  </symbol>
+</svg>
+
+<!-- Ομάδες -->
+<style>
+#setup .wrap{display:grid;gap:22px 48px;align-items:center}
+#setup h1{font-size:clamp(46px,13vw,84px)}
+.scene{width:100%;max-width:420px;display:block;margin:0 auto}
+.team{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.team b{display:grid;place-items:center;border-radius:12px;color:#fff;font-size:20px}
+.team input{height:48px;border:0;border-radius:12px;background:var(--tile);padding:0 14px;font-size:18px;font-weight:600;width:100%}
+.team button{padding:0;font-size:24px;background:none}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;margin-bottom:8px}
+.seg{display:flex;gap:6px}.seg label{flex:1;position:relative}
+.seg input,.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--tile);font-weight:600;text-align:center}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span,.sw input:focus-visible+i{outline:3px solid var(--red);outline-offset:2px}
+.sw{position:relative;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px;margin-top:12px}
+.sw i{flex:none;width:54px;height:32px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--ink);position:relative}
+.sw i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;left:6px;top:6px;background:var(--ink);transition:transform .15s}
+.sw input:checked+i{background:var(--ink)}.sw input:checked+i::after{transform:translateX(22px);background:var(--bg)}
+.join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.big-in{height:56px;border:0;border-radius:12px;background:var(--tile);padding:0 14px;font-size:22px;font-weight:800;width:100%}.big-in::placeholder{color:inherit;opacity:.6;font-weight:600}
+.wide{width:100%;margin-top:12px}
+#err{font-weight:600;margin-top:8px}#err:empty{display:none}
+#start{width:100%;margin-top:20px}
+@media(min-width:680px){#setup .wrap{grid-template-columns:1fr 1fr;min-height:100vh}#setup .scene{max-width:520px}}
+@media(max-width:679px){#setup .scene{max-width:270px}}
+</style>
+<main id="setup"><div class="wrap">
+  <div>
+    <h1>Κουίζ παρέας</h1>
+    <p style="margin:8px 0 14px">150 ερωτήσεις από 10 κατηγορίες, για παιχνίδι με φίλους.</p>
+    <svg class="scene" viewBox="0 0 400 372" role="img" aria-label="Κουκουβάγια παρουσιάστρια πάνω σε στοίβα βιβλία">
+      <circle cx="200" cy="170" r="168" fill="#e12d48"/><path d="M200 170 60 78A168 168 0 0 1 130 17ZM200 170 270 17a168 168 0 0 1 70 61ZM200 170 367 150a168 168 0 0 1-12 86ZM200 170 33 150a168 168 0 0 0 12 86Z" fill="#f04a5f"/>
+      <use href="#owl" x="84" y="22" width="232" height="300"/>
+      <g><rect x="78" y="298" width="244" height="26" rx="5" fill="#1f5fe0"/><rect x="250" y="303" width="72" height="16" fill="#fff7e4"/><rect x="100" y="298" width="12" height="26" fill="#ffc421"/>
+      <rect x="54" y="324" width="270" height="24" rx="5" fill="#0b8266"/><rect x="54" y="329" width="60" height="14" fill="#fff7e4"/><rect x="290" y="324" width="10" height="24" fill="#ffc421"/>
+      <rect x="70" y="348" width="286" height="24" rx="5" fill="#8b3fd1"/><rect x="280" y="353" width="76" height="14" fill="#fff7e4"/></g>
+    </svg>
+  </div>
+  <form id="form">
+    <fieldset id="modebox" style="margin:0 0 22px"><legend>Πώς παίζετε;</legend><div class="seg" id="mode"></div></fieldset>
+    <div id="own">
+      <label for="name"><h2 id="hello" style="font-size:32px"></h2></label>
+      <input class="big-in" id="name" maxlength="16" autocomplete="nickname" placeholder="Όνομα ή παρατσούκλι" style="margin-top:10px">
+      <p id="err" role="alert"></p>
+      <button type="button" class="go wide" id="enter">Μπες στο δωμάτιο</button>
+      <button type="button" class="go wide" id="make">Φτιάξε δωμάτιο</button>
+      <p id="or" style="margin:20px 0 0;font-weight:800">Ή μπες σε δωμάτιο που υπάρχει ήδη</p>
+      <div class="join" id="codebox"><input class="big-in" id="code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Κωδικός" aria-label="Κωδικός δωματίου"><button type="button" class="go" id="join">Μπες</button></div>
+    </div>
+    <div id="one">
+    <h2 style="font-size:32px;margin-bottom:10px">Ποιοι παίζουν;</h2>
+    <div id="teams"></div>
+    <button type="button" class="line" id="add">Πρόσθεσε ομάδα ή παίκτη</button>
+    <div id="cfg1"></div>
+    <label class="sw"><span><b>Κλέψιμο</b><br>Στο λάθος, η επόμενη ομάδα απαντά για τους μισούς πόντους.</span><input type="checkbox" id="steal"><i></i></label>
+    <button class="go" id="start">Ξεκινάμε</button>
+    </div>
+    <label class="sw"><b>Ήχοι</b><input type="checkbox" id="sound"><i></i></label>
+  </form>
+</div></main>
+
+<!-- Ταμπλό -->
+<style>
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 16px;border-bottom:2px solid var(--line)}
+#bar>div{max-width:1048px;margin:auto}
+#turn{font-size:28px;margin-bottom:8px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:8px;border-radius:12px;padding:5px 12px;color:#fff;font-weight:600;opacity:.82;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
+.chip b{font-size:20px;font-variant-numeric:tabular-nums}
+.chip.on{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.chip button{min-width:44px;padding:0;font-size:22px;color:var(--ink)}
+#grid{display:grid;gap:18px 32px}
+.cat h3{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:18px;line-height:1.2}
+.cat div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.t{padding:0;min-height:54px;font:900 28px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;box-shadow:0 4px 0 var(--line);transition:transform .1s}
+.t:active{transform:translateY(3px)}
+.t:disabled{cursor:default;box-shadow:none;color:#fff}.t.x{background:none;color:inherit;opacity:.45;box-shadow:inset 0 0 0 2px var(--line)}
+@media(min-width:660px){#grid{grid-template-columns:1fr 1fr}}
+</style>
+<main id="board" hidden>
+  <div id="bar"><div><h2 id="turn" tabindex="-1"></h2><div id="chips"></div></div></div>
+  <div class="wrap">
+    <div id="grid"></div>
+    <div class="row" style="margin-top:26px"><button id="rand">Τυχαία ερώτηση</button><button class="line" id="undo">Αναίρεση</button><button class="line" id="fix" aria-pressed="false">Διόρθωση σκορ</button><button class="line" id="stop">Τέλος παιχνιδιού</button></div>
+    <p id="left" style="margin-top:14px"></p>
+  </div>
+</main>
+
+<!-- Ερώτηση -->
+<style>
+#ask .wrap{max-width:760px;min-height:100%;display:flex;flex-direction:column;gap:16px}
+#ask{min-height:100%}
+#meta{justify-content:space-between;font-weight:800}
+#who{color:#fff;border-radius:12px;padding:6px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#clock{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+#clock div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}#fill{display:block;height:100%;background:var(--ink)}
+#clock.hot #fill{background:var(--red)}
+#q{font-size:clamp(32px,8.4vw,50px);margin:6px 0}
+.opts{display:grid;gap:10px}
+.o{display:flex;gap:14px;align-items:center;text-align:left;min-height:60px;font-size:19px;font-weight:600;line-height:1.25}
+.o b{font:900 26px "Sofia Sans Extra Condensed",sans-serif;width:1em;flex:none;text-align:center}
+.o:disabled{cursor:default;color:inherit}.o.dim{opacity:.5}.o.bad{background:var(--red);color:#fff}.o.bad span{text-decoration:line-through}.o.good{background:var(--good);color:#fff}
+#res{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+#res svg{width:92px;height:119px}
+#res.ok svg{--idle:0;--ok:1;animation:hop .5s}#res.no svg{--idle:0;--no:1}
+@keyframes hop{40%{transform:translateY(-16px)}}
+#msg{font-size:32px}
+@media(min-width:600px){.opts{grid-template-columns:1fr 1fr}}
+</style>
+<main id="ask" hidden><div class="wrap">
+  <div class="row" id="meta"><span class="row" id="cat"></span><span id="who"></span></div>
+  <div id="clock" aria-hidden="true"><div><i id="fill"></i></div><span id="sec"></span></div>
+  <h2 id="q" tabindex="-1"></h2>
+  <div id="opts" class="opts"></div>
+  <div id="res" aria-live="polite"><svg aria-hidden="true"><use href="#owl"/></svg><div><p class="big" id="msg"></p><p id="fact" style="margin-top:6px"></p></div></div>
+  <div class="row"><button class="go" id="next">Πίσω στο ταμπλό</button><button class="line" id="pass">Πάσο</button><button class="line" id="back">Άλλη ερώτηση</button></div>
+</div></main>
+
+<!-- Δωμάτιο -->
+<style>
+#live .wrap{max-width:760px;display:flex;flex-direction:column;gap:16px}
+#find,#lobby,#over,#count{text-align:center}
+#off{background:var(--red);color:#fff;font-weight:600;border-radius:12px;padding:10px 14px}
+#lcode{font-size:clamp(68px,21vw,140px);line-height:.95;font-variant-numeric:tabular-nums}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:center;text-align:left}
+#qr{background:#fff;border-radius:12px;overflow:hidden;line-height:0}#qr svg{width:100%;height:auto}
+#names{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#names li{background:var(--tile);border-radius:12px;padding:8px 14px;font-weight:800;max-width:100%;overflow-wrap:anywhere}#names li.me{background:var(--ink);color:var(--bg)}
+#count{font-size:clamp(120px,40vw,220px);padding:12vh 0}
+#live .duo{width:150px;height:194px;display:block;margin:12px auto}#over .duo{--idle:0;--ok:1}
+#champ{font-size:clamp(42px,11vw,68px);overflow-wrap:anywhere}
+table{width:100%;hyphens:auto;border-collapse:separate;border-spacing:0 6px;text-align:left;font-size:18px}
+th{font-weight:600;padding:0 8px;font-size:15px}td{background:var(--tile);padding:12px 8px;font-weight:600;overflow-wrap:anywhere}
+td:first-child{padding-left:14px;border-radius:12px 0 0 12px;font:900 28px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;width:1.9em}td:last-child{padding-right:14px;border-radius:0 12px 12px 0}
+td:last-child,th:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+tr.me td{background:var(--ink);color:var(--bg)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}.bar.hot i{background:var(--red)}
+#lq{font-size:clamp(32px,8.4vw,50px)}.o.pick{background:var(--ink);color:var(--bg)}#rank{font-weight:600;min-height:1.5em}
+#lres{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;min-height:119px}#lres svg{width:92px;height:119px}
+#lres.ok svg{--idle:0;--ok:1}#lres.no svg{--idle:0;--no:1}#lmsg{font-size:32px}
+</style>
+<main id="live" hidden><div class="wrap">
+  <p id="off" role="status" hidden>Χάθηκε η σύνδεση. Ξαναδοκιμάζω, το παιχνίδι συνεχίζεται κανονικά.</p>
+  <div id="find"><svg class="duo" aria-hidden="true"><use href="#owl"/></svg><p class="big" style="font-size:36px">Ψάχνω το δωμάτιο <span id="fcode"></span></p></div>
+  <div id="lobby">
+    <div class="inv"><div><p>Κωδικός δωματίου</p><p class="big" id="lcode"></p></div><div id="qr" role="img" aria-label="Κωδικός QR για το δωμάτιο"></div></div>
+    <button class="wide" id="share">Στείλε πρόσκληση</button>
+    <div style="text-align:left;margin-top:20px"><h2 id="who2" style="font-size:30px" aria-live="polite"></h2><ul id="names"></ul>
+    <p id="info" style="margin-top:18px;font-weight:600"></p><div id="cfg2"></div></div>
+    <button class="go wide" id="go" style="margin-top:20px">Ξεκινάμε</button>
+  </div>
+  <p class="big" id="count" aria-live="assertive"></p>
+  <div id="play"><div class="stack">
+    <div class="top"><span class="row" id="lcat"></span><span id="lscore"></span></div>
+    <div class="bar" id="lbar" aria-hidden="true"><div><i id="lfill"></i></div><span id="ls"></span></div>
+    <h2 id="lq"></h2><div class="opts" id="lopts"></div><p id="rank"></p>
+    <div id="lres" aria-live="polite"><svg aria-hidden="true"><use href="#owl"/></svg><div><p class="big" id="lmsg"></p><p id="lfact" style="margin-top:6px"></p></div></div>
+  </div></div>
+  <div id="over"><h2 id="champ"></h2><svg class="duo" aria-hidden="true"><use href="#owl"/></svg>
+    <table><thead><tr><th aria-label="Θέση"></th><th>Παίκτης</th><th>Σωστές</th><th>Πόντοι</th></tr></thead><tbody id="table"></tbody></table>
+    <button class="go wide" id="again2">Νέο παιχνίδι, ίδια παρέα</button><p id="wait" style="margin-top:14px">Μείνε εδώ: αν ο οικοδεσπότης ξεκινήσει νέο παιχνίδι, μπαίνεις αυτόματα.</p></div>
+  <div class="row" style="justify-content:center"><button class="line" id="quit"></button></div>
+</div></main>
+
+<!-- Τέλος -->
+<style>
+#end .wrap{max-width:760px;text-align:center}
+#end h2{font-size:clamp(42px,11vw,72px)}
+#end svg{width:200px;height:258px;--idle:0;--ok:1;display:block;margin:14px auto 20px}
+.rank{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px;text-align:left;font-weight:800;font-size:20px}
+.rank div{display:flex;justify-content:space-between;gap:12px;color:#fff;border-radius:12px;padding:10px 16px;min-width:min(100%,11em)}
+.rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#end .row{justify-content:center;margin-top:22px}
+</style>
+<main id="end" hidden><div class="wrap">
+  <h2 id="win" tabindex="-1"></h2>
+  <svg aria-hidden="true"><use href="#owl"/></svg>
+  <div id="ranks"></div>
+  <div class="row"><button class="go" id="again">Ρεβάνς</button><button class="line" id="resume">Συνέχεια παιχνιδιού</button><button class="line" id="fresh">Νέες ομάδες</button></div>
+</div></main>
+
+<script src="qrcode.js"></script>
+<script src="questions.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
