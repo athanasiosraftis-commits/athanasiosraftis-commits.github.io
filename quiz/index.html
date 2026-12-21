@@ -200,7 +200,7 @@ tr.me td{background:var(--ink);color:var(--bg)}
 #lres.ok svg{--idle:0;--ok:1}#lres.no svg{--idle:0;--no:1}#lmsg{font-size:32px}
 </style>
 <main id="live" hidden><div class="wrap">
-  <p id="off" role="status" hidden>Χάθηκε η σύνδεση. Ξαναδοκιμάζω, το παιχνίδι συνεχίζεται κανονικά.</p>
+  <p id="off" role="status" hidden></p>
   <div id="find"><svg class="duo" aria-hidden="true"><use href="#owl"/></svg><p class="big" style="font-size:36px">Ψάχνω το δωμάτιο <span id="fcode"></span></p></div>
   <div id="lobby">
     <div class="inv"><div><p>Κωδικός δωματίου</p><p class="big" id="lcode"></p></div><div id="qr" role="img" aria-label="Κωδικός QR για το δωμάτιο"></div></div>
@@ -240,8 +240,8 @@ tr.me td{background:var(--ink);color:var(--bg)}
 </div></main>
 
 <script src="qrcode.js"></script>
-<script src="questions.js"></script>
-<script src="net.js"></script>
-<script src="app.js"></script>
+<script src="questions.js?2"></script>
+<script src="net.js?2"></script>
+<script src="app.js?2"></script>
 </body>
 </html>
