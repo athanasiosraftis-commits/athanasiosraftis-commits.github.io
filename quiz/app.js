@@ -1,6 +1,6 @@
 {
 const COL=['#d8263f','#1f5fe0','#0b7a5f','#8b3fd1','#b84a08','#4a5568'],L='ΑΒΓΔ',CNT=[10,25,50],SEC=[10,15,20],LVL=['Εύκολη','Μέτρια','Δύσκολη'];
-const REV=6,BASE='kouiz-pareas-ar/v2/',KEY='kouiz-pareas-2'+location.search;
+const REV=6,BASE='kouiz-pareas-ar/v3/',KEY='kouiz-pareas-2'+(new URLSearchParams(location.search).get('p')||''); // όχι όλο το ?...: το Messenger και το Instagram αλλάζουν το fbclid κάθε φορά
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=(a,r=Math.random)=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(r()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -11,6 +11,8 @@ let S=blank(),fix=false,tick=0,dead=0,last=0,ac,invite='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const beep=(...ns)=>{if(!S.sound)return;try{ac??=new AudioContext();ac.resume();ns.forEach(([f,at,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}catch{}};
 const YES=[[523,0,.15],[659,.12,.15],[784,.24,.35]],NO=[[220,0,.2],[165,.18,.4]];
+// Οι σημαίες στο τέλος της ερώτησης μπαίνουν μεγάλες, σε δική τους γραμμή.
+const setQ=(id,t)=>{const m=/^(.*?)\s*(\p{RI}{2})$/u.exec(t);$(id).textContent=m?m[1]:t;if(m){const f=document.createElement('span');f.className='flag';f.textContent=m[2];$(id).append(f)}};
 const ic=c=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg>`;
 const seg=(id,a,on)=>$(id).innerHTML=a.map(([v,t])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}" ${on===v?'checked':''}><span>${t}</span></label>`).join('');
 const VIEWS={setup:()=>drawSetup(),board:()=>drawBoard(),ask:()=>drawAsk(),end:()=>drawEnd(),live:()=>drawLive()};
@@ -22,9 +24,21 @@ function show(focus){
   if(focus){scrollTo(0,0);({board:$('turn'),ask:$('q'),end:$('win')})[S.view]?.focus({preventScroll:true})}
 }
 // used[δυσκολία-κατηγορία] = όσες έχει δει αυτή η συσκευή, από την παλιότερη στην πιο πρόσφατη.
+// others = τα ίδια από τα κινητά των υπόλοιπων παικτών του δωματίου.
+const others=new Map();
 const seen=(lvl,c,ids)=>{const k=lvl+'-'+c;S.used[k]=[...(S.used[k]||[]).filter(i=>!ids.includes(i)),...ids]};
-// Πρώτα όσες δεν έχουν παιχτεί, και μόνο όταν τελειώσουν, οι πιο παλιές.
-function fresh(c,n){const u=S.used[S.lvl+'-'+c]||[],p=[...shuf(CATS[c].q[S.lvl].map((_,i)=>i).filter(i=>!u.includes(i))),...u].slice(0,n);seen(S.lvl,c,p);return p}
+// Όλες οι ερωτήσεις μιας κατηγορίας, πρώτα όσες δεν έχει δει κανείς στην παρέα και μετά οι πιο παλιές.
+function pool(c){
+  const k=S.lvl+'-'+c,u=S.used[k]||[],all=[u,...[...others.values()].map(o=>o[k]||[])];
+  return shuf(CATS[c].q[S.lvl].map((_,i)=>({c,i,n:all.filter(a=>a.includes(i)).length,t:u.indexOf(i)}))).sort((a,b)=>a.n-b.n||a.t-b.t);
+}
+// Μοιράζει n ερωτήσεις σε όλες τις κατηγορίες. Κάποια που έχει ήδη παιχτεί μπαίνει μόνο αν δεν μένει καμία καινούρια.
+function pick(n){
+  const ps=shuf(CATS.map((_,c)=>pool(c))),out=[];
+  for(let go=true;go&&out.length<n;){go=false;for(const p of ps)if(out.length<n&&p[0]?.n===0){out.push(p.shift());go=true}}
+  const rest=shuf(ps.flat()).sort((a,b)=>a.n-b.n||a.t-b.t);
+  return shuf(out.concat(rest.slice(0,n-out.length)));
+}
 
 /* ---------- Αρχική ---------- */
 const cfgHTML=()=>[['lvl','Δυσκολία',LVL.map((t,i)=>[i,t])],['sec','Χρόνος ανά ερώτηση',SEC.map(v=>[v,v+' δευτ.'])],['cnt','Ερωτήσεις',CNT.map(v=>[v,v])]]
@@ -58,9 +72,13 @@ function onNet(topic,m,kept){
     if(!kept&&Number.isFinite(m.sent)){const o=Date.now()-m.sent;if(r.off==null||o<r.off)r.off=o}
     if(r.info&&m.v<=r.info.v)return;
     const isNew=r.info?.id!==m.id;
-    r.info={v:m.v,id:String(m.id).slice(0,20),lvl:num(m.lvl,0,2),sec:SEC.includes(m.sec)?m.sec:15,cnt:CNT.includes(m.cnt)?m.cnt:25,start:m.start?+m.start:0,seed:num(m.seed,0,2**32),deck:Array.isArray(m.deck)?m.deck.map(x=>num(x,0,999)|0).slice(0,50):[]};
+    r.info={v:m.v,id:String(m.id).slice(0,20),lvl:num(m.lvl,0,2),sec:SEC.includes(m.sec)?m.sec:15,cnt:CNT.includes(m.cnt)?m.cnt:25,start:m.start?+m.start:0,seed:num(m.seed,0,2**32),deck:Array.isArray(m.deck)?m.deck.map(x=>num(x,0,CATS.length*100-1)|0).slice(0,50):[]};
     if(isNew){r.ans={};r.gone=[];people.clear();for(const[k,v]of inbox)if(k.startsWith(r.info.id+'/'))people.set(k.split('/')[1],v)}
-    save();phase='';if(isNew)me();pulse();
+    save();phase='';if(isNew){me();tell()}pulse();
+  }else if(t[0]==='s'&&t[2]){
+    if(!r.host||t[1]!==r.info?.id||t[2]===r.pid)return;
+    const o={};if(m&&typeof m.u==='object')for(const k in m.u)if(/^[0-2]-\d{1,2}$/.test(k)&&Array.isArray(m.u[k]))o[k]=m.u[k].slice(0,100).map(Number);
+    others.set(t[2],o);
   }else if(t[0]==='p'&&t[2]){
     const key=t[1]+'/'+t[2],v=m&&{n:nm(m.n),s:num(m.s,0,1e6)|0,c:num(m.c,0,50)|0,a:num(m.a,0,50)|0,v:+m.v||0};
     if(v&&(inbox.get(key)?.v??-1)>=v.v)return;
@@ -80,7 +98,9 @@ function me(){
   const r=R(),g=r.info;if(!g)return;const u=upto(),n=Math.max(0,Math.min(g.cnt,u.rev?u.i+1:u.i)),[s,c]=tally(n),a=Object.keys(r.ans).length?Math.max(...Object.keys(r.ans).map(Number))+1:0;
   const m={n:r.name,s,c,a,v:Date.now()};people.set(r.pid,m);inbox.set(g.id+'/'+r.pid,m);net.put(top_()+'p/'+g.id+'/'+r.pid,m);crowd();
 }
-function connect(){born=Date.now();upAt=0;people.clear();inbox.clear();phase='';net.open(BASE+R().code+'/#');if(R().info){if(R().host)pushRoom();me()}try{history.replaceState(null,'','#'+R().code)}catch{}}
+// Λέει στον οικοδεσπότη ποιες ερωτήσεις έχει ήδη δει αυτό το κινητό.
+function tell(){const r=R();if(!r.host&&r.info)net.put(top_()+'s/'+r.info.id+'/'+r.pid,{u:S.used})}
+function connect(){born=Date.now();upAt=0;people.clear();inbox.clear();others.clear();phase='';net.open(BASE+R().code+'/#');if(R().info){if(R().host)pushRoom();me();tell()}try{history.replaceState(null,'','#'+R().code)}catch{}}
 function newGame(){R().info={v:0,id:uid(),lvl:S.lvl,sec:S.sec,cnt:S.cnt,start:0,seed:0,deck:[]};R().ans={}}
 function enterRoom(code,host){
   S.name=nm($('name').value);S.room={code,host,name:S.name,pid:uid(),info:null,off:null,ans:{}};
@@ -88,7 +108,7 @@ function enterRoom(code,host){
 }
 function leave(msg){
   const r=R();
-  if(r?.info){net.put(top_()+'p/'+r.info.id+'/'+r.pid,null);if(r.host&&!r.info.start)net.put(top_()+'room',null)}
+  if(r?.info){net.put(top_()+'p/'+r.info.id+'/'+r.pid,null);if(!r.host)net.put(top_()+'s/'+r.info.id+'/'+r.pid,null);if(r.host&&!r.info.start)net.put(top_()+'room',null)}
   S.room=null;S.view='setup';invite='';net.sub=null;setTimeout(()=>{if(!S.room)net.close()},400);
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
   show(true);$('err').textContent=msg||'';
@@ -97,8 +117,7 @@ const rnd=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t
 function deal(){const g=R().info;if(deckId===g.id&&deck.length)return;const r=rnd(g.seed);deck=g.deck.map(x=>({c:Math.floor(x/100),i:x%100,o:shuf([1,2,3,4],r)}));deckId=g.id}
 function begin(){
   const g=R().info;Object.assign(g,{lvl:S.lvl,sec:S.sec,cnt:S.cnt});
-  const extra=shuf(CATS.map((_,c)=>c)).slice(0,g.cnt%10); // στις 25, πέντε κατηγορίες βάζουν μία παραπάνω
-  g.deck=shuf(CATS.flatMap((_,c)=>fresh(c,Math.floor(g.cnt/10)+(extra.includes(c)?1:0)).map(i=>c*100+i)));
+    g.deck=pick(g.cnt).map(q=>q.c*100+q.i);
   g.seed=Math.floor(Math.random()*2**32);g.start=Date.now()+4500;phase='';pushRoom();pulse();
 }
 function drawLive(){phase='';$('off').hidden=true;pulse();tick=setInterval(pulse,150)}
@@ -131,7 +150,7 @@ function drawPhase(u,first){
   if(p==='over'){me();$('again2').hidden=!r.host;$('wait').hidden=r.host;scrollTo(0,0);if(!first)beep(...YES);crowd();return}
   deal();const q=deck[i];if(!q)return;const c=CATS[q.c],d=c.q[g.lvl][q.i],x=r.ans[i];if(!d)return;seen(g.lvl,q.c,[q.i]);save();const won=gain(i),rev=u.rev;
   $('lcat').innerHTML=ic(c)+`<span>${c.n}</span>`;$('lscore').textContent=`${i+1}/${g.cnt}, σκορ ${tally(rev?i+1:i)[0]}`;
-  $('lq').textContent=d[0];$('lbar').style.visibility=rev?'hidden':'';
+  setQ('lq',d[0]);$('lbar').style.visibility=rev?'hidden':'';
   $('lopts').innerHTML=q.o.map((k,n)=>`<button class="o ${rev?k===1?'good':x&&x[0]===k?'bad':'dim':x?x[0]===k?'pick':'dim':''}" data-k="${k}" ${rev||x?'disabled':''}><b>${L[n]}</b><span>${esc(d[k])}</span></button>`).join('');
   $('lres').style.visibility=rev||x?'':'hidden';$('lres').className=rev?won?'ok':'no':'';
   $('lmsg').textContent=rev?won?`Σωστό! +${won}`:x?'Λάθος!':'Δεν πρόλαβες':'Κλείδωσε!';
@@ -160,7 +179,10 @@ const link=()=>location.origin+location.pathname+'#'+R().code;
 /* ---------- Ένα κινητό: ταμπλό ---------- */
 const total=()=>S.cats.reduce((n,c)=>n+c.q.length,0),left=()=>total()-Object.keys(S.done).length;
 const pts=()=>(S.q.i+1)*10,ptsNow=()=>S.q.stealing?pts()/2:pts();
-function setBoard(){const n=S.cnt===50?10:5;S.cats=shuf(CATS.map((_,c)=>c)).slice(0,n).sort((a,b)=>a-b).map(c=>({c,q:fresh(c,S.cnt/n)}))}
+function setBoard(){
+  others.clear();const n=S.cnt===50?10:5,per=S.cnt/n,ps=shuf(CATS.map((_,c)=>pool(c))),left=p=>Math.min(per,p.filter(x=>!x.n).length);
+  S.cats=ps.sort((a,b)=>left(b)-left(a)).slice(0,n).map(p=>({c:p[0].c,q:p.slice(0,per).map(x=>x.i)})).sort((a,b)=>a.c-b.c);
+}
 function drawBoard(){
   $('turn').textContent='Διαλέγει: '+S.p[S.turn].n;
   $('chips').innerHTML=S.p.map((p,i)=>`<div class="chip ${i===S.turn?'on':''}" style="background:${COL[i]}">${fix?`<button data-adj="${i},-5" aria-label="Μείον 5, ${esc(p.n)}">−</button>`:''}<span>${esc(p.n)}</span><b>${p.s}</b>${fix?`<button data-adj="${i},5" aria-label="Συν 5, ${esc(p.n)}">+</button>`:''}</div>`).join('');
@@ -170,10 +192,10 @@ function drawBoard(){
 }
 function open_(c,i){S.q={c,i,o:shuf([1,2,3,4]),out:[],by:S.turn,stealing:false,over:false,won:-1};S.view='ask';show(true)}
 function drawAsk(){
-  const q=S.q,c=CATS[q.c],d=c.q[S.lvl][S.cats.find(x=>x.c===q.c).q[q.i]],p=S.p[q.by];
+  const q=S.q,c=CATS[q.c],d=c.q[S.lvl][S.cats.find(x=>x.c===q.c).q[q.i]],p=S.p[q.by];seen(S.lvl,q.c,[S.cats.find(x=>x.c===q.c).q[q.i]]);save();
   $('cat').innerHTML=ic(c)+`<span>${c.n}, ${pts()} πόντοι</span>`;
   $('who').textContent=(q.stealing&&!q.over?'Κλέβει: ':'')+p.n;$('who').style.background=COL[q.by];
-  $('q').textContent=d[0];
+  setQ('q',d[0]);
   $('opts').innerHTML=q.o.map((k,n)=>{const bad=q.out.includes(k),cls=bad?'bad':q.over?(k===1?'good':'dim'):'';return`<button class="o ${cls}" data-k="${k}" ${bad||q.over?'disabled':''}><b>${L[n]}</b><span>${esc(d[k])}</span></button>`}).join('');
   $('res').hidden=!q.over&&!q.stealing;$('res').className=q.over&&q.won>=0?'ok':'no';
   if(q.over){
@@ -227,7 +249,7 @@ $('form').onsubmit=e=>{e.preventDefault();
   if(S.mode==='own'){if(invite||$('code').value.trim())join();else $('make').click();return}
   S.p.forEach((p,i)=>p.n=p.n.trim()||'Ομάδα '+(i+1));reset();S.view='board';show(true)};
 $('go').onclick=begin;
-$('again2').onclick=()=>{newGame();people.clear();phase='';pushRoom();me();pulse();scrollTo(0,0)};
+$('again2').onclick=()=>{newGame();people.clear();others.clear();phase='';pushRoom();me();pulse();scrollTo(0,0)};
 $('quit').onclick=()=>leave();
 $('share').onclick=async()=>{
   const url=link(),b=$('share');
@@ -265,6 +287,8 @@ function boot(){
   show();
 }
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.p)&&o.p.length)S={...blank(),...o}}catch{}
+// Μαζεύει ό,τι θυμόταν το κινητό με τις παλιές διευθύνσεις (?fbclid=...).
+try{for(const k of Object.keys(localStorage))if(k.startsWith('kouiz-pareas-2?')){const u=JSON.parse(localStorage.getItem(k)).used||{};for(const x in u){const[l,c]=x.split('-');seen(l,c,u[x].filter(i=>!(S.used[x]||[]).includes(i)))}localStorage.removeItem(k)}}catch{}
 if(S.room&&(!S.room.info||Date.now()-S.room.info.v>EXPIRY*1000)){S.room=null;S.view='setup'}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^\d{4}$/.test(h)&&S.room?.code!==h){net.close();boot()}});
 boot();
