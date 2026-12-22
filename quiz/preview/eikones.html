@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Κουίζ παρέας: πηγές εικόνων</title><meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-48.png">
+<style>body{margin:0;background:#ffc421;color:#2a1038;font:16px/1.45 "Sofia Sans",system-ui,sans-serif;padding:20px 16px 40px}h1{margin:0 0 8px;font-size:32px}p{max-width:65ch;margin:0 0 16px}a{color:inherit}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}#g a{background:#fffaf0;border-radius:8px;overflow:hidden;font-size:13px;line-height:1.25;text-decoration:none;min-width:0}#g img{width:100%;height:84px;object-fit:contain;background:#fff;display:block}#g span{display:block;padding:4px 6px;overflow-wrap:anywhere}#g .bad{outline:4px solid #d8263f}</style></head>
+<body><h1>Πηγές εικόνων</h1>
+<p>Οι φωτογραφίες είναι από το Wikimedia Commons, με ελεύθερες άδειες. Πάτα μια εικόνα για να δεις τον δημιουργό και την άδειά της. Οι σημαίες είναι από το <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) και οι χάρτες από τα δεδομένα του <a href="https://www.naturalearthdata.com">Natural Earth</a>. Προσοχή: εδώ φαίνονται οι απαντήσεις! <a href="./">Πίσω στο κουίζ</a></p>
+<div id="g"></div>
+<script src="questions.js?5"></script>
+<script>{
+const seen=new Set(),all=CATS.flatMap(c=>c.q.flat()).filter(q=>q[6]?.startsWith('c:')&&!seen.has(q[6])&&seen.add(q[6])),from=+new URLSearchParams(location.search).get('from')||0,g=document.getElementById('g');
+for(const q of all.slice(from,location.search?from+70:undefined)){
+  const n=q[6].split('/').pop(),e=encodeURIComponent(n),dir=q[6].slice(2,q[6].length-n.length),a=document.createElement('a'),i=new Image(),s=document.createElement('span');
+  const t=/\.tif$/i.test(n)?`lossy-page1-250px-${e}.jpg`:/\.svg$/i.test(n)?`250px-${e}.png`:'250px-'+e;
+  const us=[`https://upload.wikimedia.org/wikipedia/commons/thumb/${dir}${e}/${t}`,`https://commons.wikimedia.org/wiki/Special:FilePath/${e}?width=250`];let k=0;
+  i.loading='lazy';i.alt='';i.onerror=()=>{if(++k<us.length)i.src=us[k];else a.className='bad'};i.src=us[0];
+  s.textContent=q[1];a.href='https://commons.wikimedia.org/wiki/File:'+e;a.append(i,s);g.append(a);
+}}</script></body></html>
