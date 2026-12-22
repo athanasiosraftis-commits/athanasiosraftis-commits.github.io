@@ -6,7 +6,7 @@
 <body><h1>Πηγές εικόνων</h1>
 <p>Οι φωτογραφίες είναι από το Wikimedia Commons, με ελεύθερες άδειες. Πάτα μια εικόνα για να δεις τον δημιουργό και την άδειά της. Οι σημαίες είναι από το <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) και οι χάρτες από τα δεδομένα του <a href="https://www.naturalearthdata.com">Natural Earth</a>. Προσοχή: εδώ φαίνονται οι απαντήσεις! <a href="./">Πίσω στο κουίζ</a></p>
 <div id="g"></div>
-<script src="questions.js?5"></script>
+<script src="questions.js?6"></script>
 <script>{
 const seen=new Set(),all=CATS.flatMap(c=>c.q.flat()).filter(q=>q[6]?.startsWith('c:')&&!seen.has(q[6])&&seen.add(q[6])),g=document.getElementById('g');
 for(const q of all){

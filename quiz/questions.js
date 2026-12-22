@@ -740,7 +740,7 @@ const CATS=[
 ["Ποια φορητή κονσόλα είναι αυτή;", "Nintendo DS", "Game Boy Advance", "PSP", "N-Gage", "Έχει δύο οθόνες, και η κάτω είναι αφής.", "c:a/a3/Nintendo-DS-Fat-Blue.png"],
 ["Ποια εταιρεία φτιάχνει αυτή τη φορητή κονσόλα;", "Valve", "Sony", "Nintendo", "Microsoft", "Το Steam Deck τρέχει Linux.", "c:5/5d/Steam_Deck_(front).png"],
 ["Ποια κονσόλα είναι αυτή;", "Το πρώτο Xbox", "Dreamcast", "PlayStation 2", "GameCube", "Το τεράστιο χειριστήριο το έλεγαν «Duke».", "c:1/1a/Xbox-Console-wDuke-L.png"],
-["Πώς λέγεται αυτό το παιχνίδι;", "Tamagotchi", "Game & Watch", "Furby", "Digimon Pendulum", "Έπρεπε να ταΐζεις ένα ψηφιακό ζωάκι.", "c:f/f2/Tamagotchi_0124_ubt.jpeg"],
+["Ποια δεκαετία έγινε μόδα αυτό το παιχνίδι;", "Του 1990", "Του 1970", "Του 1980", "Του 2010", "Στο Tamagotchi έπρεπε να ταΐζεις ένα ψηφιακό ζωάκι.", "c:f/f2/Tamagotchi_0124_ubt.jpeg"],
 ["Ποια κονσόλα είναι αυτή;", "Super Nintendo", "Mega Drive", "NES", "Neo Geo", "Εδώ είναι η αμερικανική έκδοση, με τα μωβ κουμπιά.", "c:3/36/SNES-Mod1-Console-Set.png"]],
 [["Ποιος δημιούργησε το Tetris;", "Αλεξέι Παζίτνοφ", "Σιγκέρου Μιγιαμότο", "Μάρκους Πέρσον", "Νόλαν Μπούσνελ", "Το έφτιαξε στη Μόσχα το 1984."],
 ["Πώς λεγόταν ο Mario στο πρώτο Donkey Kong;", "Jumpman", "Hammerman", "Pauline", "Popeye", "Pauline λεγόταν η κοπέλα που έσωζε."],
