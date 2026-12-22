@@ -8,8 +8,8 @@
 <div id="g"></div>
 <script src="questions.js?5"></script>
 <script>{
-const seen=new Set(),all=CATS.flatMap(c=>c.q.flat()).filter(q=>q[6]?.startsWith('c:')&&!seen.has(q[6])&&seen.add(q[6])),from=+new URLSearchParams(location.search).get('from')||0,g=document.getElementById('g');
-for(const q of all.slice(from,location.search?from+70:undefined)){
+const seen=new Set(),all=CATS.flatMap(c=>c.q.flat()).filter(q=>q[6]?.startsWith('c:')&&!seen.has(q[6])&&seen.add(q[6])),g=document.getElementById('g');
+for(const q of all){
   const n=q[6].split('/').pop(),e=encodeURIComponent(n),dir=q[6].slice(2,q[6].length-n.length),a=document.createElement('a'),i=new Image(),s=document.createElement('span');
   const t=/\.tif$/i.test(n)?`lossy-page1-250px-${e}.jpg`:/\.svg$/i.test(n)?`250px-${e}.png`:'250px-'+e;
   const us=[`https://upload.wikimedia.org/wikipedia/commons/thumb/${dir}${e}/${t}`,`https://commons.wikimedia.org/wiki/Special:FilePath/${e}?width=250`];let k=0;
